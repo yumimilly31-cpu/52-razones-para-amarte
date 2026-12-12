@@ -3,7 +3,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#49372d">
 <title>52 veces que volvería a elegirte</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,19 +19,29 @@
   --shadow:rgba(35,22,15,.28);
 }
 
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
+
+html{
+  min-height:100%;
+  -webkit-text-size-adjust:100%;
+}
 
 body{
   margin:0;
   min-height:100vh;
+  min-height:100svh;
   color:var(--ink);
   font-family:"Cormorant Garamond",serif;
   background:
     linear-gradient(rgba(40,27,20,.30),rgba(40,27,20,.50)),
     var(--background-image, radial-gradient(ellipse at center,#d9c5a7,#79624f));
   background-size:cover;
-  background-position:center;
+  background-position:center center;
+  background-repeat:no-repeat;
   background-attachment:fixed;
+  overflow-x:hidden;
 }
 
 body:before{
@@ -59,7 +70,8 @@ h1{
   font-family:"Great Vibes",cursive;
   font-size:clamp(2.8rem,7vw,5.2rem);
   font-weight:400;
-  margin:8px 0 0;
+  line-height:1.15;
+  margin:8px 0;
   text-shadow:0 3px 15px #38251e;
 }
 
@@ -68,6 +80,7 @@ h1{
   font-size:1.15rem;
   margin:0 auto 18px;
   max-width:650px;
+  line-height:1.4;
 }
 
 .toolbar{
@@ -75,19 +88,21 @@ h1{
   justify-content:center;
   gap:9px;
   flex-wrap:wrap;
-  padding:10px 14px 20px;
+  padding:10px 14px 16px;
 }
 
 .control{
   border:1px solid rgba(255,242,220,.55);
-  background:rgba(49,31,24,.58);
+  background:rgba(49,31,24,.72);
   color:#fff4e4;
-  padding:9px 14px;
-  border-radius:3px;
-  font:600 .95rem "Cormorant Garamond",serif;
+  padding:10px 16px;
+  border-radius:5px;
+  font:600 1rem "Cormorant Garamond",serif;
   cursor:pointer;
   transition:.2s;
   backdrop-filter:blur(5px);
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
 }
 
 .control:hover{
@@ -95,14 +110,25 @@ h1{
   transform:translateY(-1px);
 }
 
+#status{
+  color:#fff4e4;
+  text-align:center;
+  min-height:24px;
+  padding:3px 12px 8px;
+  font-size:.95rem;
+}
+
 #book-shell{
   display:flex;
   justify-content:center;
   align-items:center;
-  padding:4px 12px 22px;
+  width:100%;
+  padding:5px 12px 28px;
+  overflow:hidden;
 }
 
 #book{
+  margin:0 auto;
   filter:drop-shadow(0 18px 22px var(--shadow));
 }
 
@@ -119,9 +145,11 @@ h1{
   align-items:center;
   justify-content:center;
   background:#fff;
+  overflow:hidden;
 }
 
 .pdf-page canvas{
+  display:block;
   width:100%;
   height:100%;
   object-fit:contain;
@@ -170,6 +198,7 @@ h1{
 .cover-page p{
   font-size:1.2rem;
   font-style:italic;
+  line-height:1.4;
 }
 
 .ornament{
@@ -180,7 +209,8 @@ h1{
 
 .songs-page{
   display:block;
-  overflow:auto;
+  overflow-y:auto;
+  overflow-x:hidden;
   text-align:left;
   padding:28px 26px;
 }
@@ -199,12 +229,13 @@ h1{
 
 .song{
   display:grid;
-  grid-template-columns:58px 1fr;
+  grid-template-columns:58px minmax(0,1fr);
   gap:12px;
   align-items:center;
   padding:8px;
   background:#fff9efb8;
   border:1px solid #d8c5a8;
+  min-width:0;
 }
 
 .song img{
@@ -217,6 +248,7 @@ h1{
 .song strong{
   display:block;
   font-size:1.05rem;
+  overflow-wrap:anywhere;
 }
 
 .song small{
@@ -225,31 +257,29 @@ h1{
 }
 
 .song audio{
+  display:block;
   width:100%;
-  height:28px;
-  margin-top:4px;
+  max-width:100%;
+  height:32px;
+  margin-top:5px;
 }
 
 .note{
   text-align:center;
   font-style:italic;
   margin-top:16px;
-}
-
-#status{
-  color:#fff4e4;
-  text-align:center;
-  min-height:24px;
-  padding:0 12px;
+  line-height:1.4;
 }
 
 #music-player{
+  width:calc(100% - 30px);
   max-width:680px;
   margin:0 auto 28px;
   padding:16px 18px;
   background:rgba(247,240,228,.94);
   border:1px solid #b99b75;
   box-shadow:0 8px 25px #24160f33;
+  border-radius:4px;
 }
 
 #music-player h3{
@@ -259,6 +289,7 @@ h1{
 }
 
 #music-player audio{
+  display:block;
   width:100%;
 }
 
@@ -275,14 +306,221 @@ footer{
   font-style:italic;
 }
 
+/* TABLET */
+@media(min-width:601px) and (max-width:900px){
+
+  header{
+    padding-top:26px;
+  }
+
+  h1{
+    font-size:4rem;
+  }
+
+  #book-shell{
+    padding-left:10px;
+    padding-right:10px;
+  }
+
+}
+
+/* CELULARES */
 @media(max-width:600px){
-  header{padding-top:24px}
-  .toolbar{gap:6px}
-  .control{padding:8px 10px;font-size:.88rem}
-  #music-player{margin:0 12px 22px}
-  .songs-page{padding:24px 19px}
-  .song{grid-template-columns:50px 1fr;gap:9px}
-  .song img{width:50px;height:50px}
+
+  body{
+    min-height:100vh;
+    min-height:100svh;
+    background-attachment:scroll;
+    background-position:center center;
+    background-size:cover;
+  }
+
+  header{
+    padding:19px 16px 5px;
+  }
+
+  .eyebrow{
+    font-size:.65rem;
+    letter-spacing:.20em;
+  }
+
+  h1{
+    font-size:clamp(2.3rem,10vw,3.3rem);
+    line-height:1.08;
+    margin:8px 0;
+  }
+
+  .subtitle{
+    font-size:1rem;
+    line-height:1.3;
+    max-width:340px;
+    margin-bottom:10px;
+  }
+
+  .toolbar{
+    gap:7px;
+    padding:8px 8px 12px;
+  }
+
+  .control{
+    padding:9px 11px;
+    font-size:.9rem;
+    border-radius:5px;
+  }
+
+  #status{
+    font-size:.82rem;
+    padding:2px 10px 7px;
+  }
+
+  #book-shell{
+    width:100%;
+    padding:4px 10px 20px;
+    min-height:0;
+  }
+
+  #book{
+    max-width:100%;
+  }
+
+  .cover-page,.songs-page{
+    padding:20px 15px;
+  }
+
+  .cover-page:before,.songs-page:before{
+    inset:9px;
+  }
+
+  .cover-image{
+    width:min(72%,190px);
+    max-height:32%;
+    border-width:5px;
+    margin:12px auto;
+  }
+
+  .cover-page h2{
+    font-size:2.3rem;
+    line-height:1.05;
+    margin:9px 0;
+  }
+
+  .cover-page p{
+    font-size:1rem;
+    line-height:1.3;
+  }
+
+  .ornament{
+    font-size:.9rem;
+  }
+
+  .songs-page{
+    padding:20px 15px;
+  }
+
+  .songs-page h2{
+    font-size:2rem;
+    line-height:1.1;
+  }
+
+  .songs-page .note{
+    font-size:.9rem;
+  }
+
+  .song-list{
+    gap:8px;
+    margin-top:12px;
+  }
+
+  .song{
+    grid-template-columns:43px minmax(0,1fr);
+    gap:8px;
+    padding:6px;
+  }
+
+  .song img{
+    width:43px;
+    height:43px;
+  }
+
+  .song strong{
+    font-size:.95rem;
+  }
+
+  .song small{
+    font-size:.8rem;
+  }
+
+  .song audio{
+    height:27px;
+    margin-top:3px;
+  }
+
+  #music-player{
+    width:calc(100% - 24px);
+    margin:0 auto 20px;
+    padding:13px 14px;
+  }
+
+  #music-player h3{
+    font-size:1.8rem;
+  }
+
+  #music-player p{
+    font-size:.9rem;
+  }
+
+  footer{
+    font-size:.9rem;
+    padding:10px 12px 22px;
+  }
+
+}
+
+/* CELULARES MUY PEQUEÑOS */
+@media(max-width:360px){
+
+  header{
+    padding-top:15px;
+  }
+
+  h1{
+    font-size:2.35rem;
+  }
+
+  .subtitle{
+    font-size:.9rem;
+  }
+
+  .control{
+    padding:8px 9px;
+    font-size:.83rem;
+  }
+
+  .cover-page h2{
+    font-size:2rem;
+  }
+
+}
+
+/* PANTALLA COMPLETA */
+#book-shell:fullscreen{
+  background:#33251f;
+  width:100%;
+  height:100%;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#book-shell:fullscreen #book{
+  margin:auto;
+}
+
+@media(max-width:600px){
+  #book-shell:fullscreen{
+    padding:5px;
+  }
 }
 </style>
 </head>
@@ -329,14 +567,13 @@ footer{
 pdfjsLib.GlobalWorkerOptions.workerSrc =
 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-// ARCHIVOS DE TU CARPETA ASSETS
+// ARCHIVOS
 let currentPdfUrl = '52 razones para amarte.pdf';
 
 let coverUrl = 'assets/portada.jpeg';
 let backgroundUrl = 'assets/fondo.jpeg';
 
-// CANCIONES Y SUS ARCHIVOS
-// Por ahora se utiliza la portada principal como imagen de cada canción.
+// CANCIONES
 const songFiles = [
   {
     title:'Beso',
@@ -393,7 +630,6 @@ function makeCover(){
 
         <img
           class="cover-image"
-          id="coverPreview"
           src="${coverUrl}"
           alt="Imagen de portada"
         >
@@ -433,7 +669,7 @@ function makeSongsPage(){
   const list = document.createElement('div');
   list.className = 'song-list';
 
-  songFiles.forEach((song,index)=>{
+  songFiles.forEach((song)=>{
 
     const card = document.createElement('div');
     card.className = 'song';
@@ -472,11 +708,56 @@ function makeSongsPage(){
   return div;
 }
 
+// CALCULAR EL TAMAÑO DEL LIBRO
+function getBookDimensions(){
+
+  const mobile = window.innerWidth <= 600;
+
+  if(mobile){
+
+    // Tamaño adaptado a la pantalla del celular
+    let height = Math.min(
+      490,
+      window.innerHeight * 0.57
+    );
+
+    let width = Math.min(
+      340,
+      window.innerWidth - 28,
+      height * 0.707
+    );
+
+    // Mantener una proporción de página vertical
+    height = Math.min(height,width / 0.707);
+
+    return {
+      width:Math.floor(width),
+      height:Math.floor(height),
+      minWidth:200,
+      maxWidth:340,
+      minHeight:280,
+      maxHeight:490
+    };
+
+  }
+
+  // Tamaño para computadora y tablet
+  return {
+    width:460,
+    height:650,
+    minWidth:280,
+    maxWidth:520,
+    minHeight:390,
+    maxHeight:740
+  };
+
+}
+
 // CARGAR EL PDF Y CONSTRUIR EL LIBRO
 async function loadBook(source){
 
   statusEl.textContent =
-    'Abriendo el PDF y preparando el efecto de pasar páginas…';
+    'Abriendo el PDF y preparando las páginas…';
 
   bookEl.innerHTML = '';
 
@@ -490,7 +771,12 @@ async function loadBook(source){
     for(let n=1;n<=pdf.numPages;n++){
 
       const pdfPage = await pdf.getPage(n);
-      const viewport = pdfPage.getViewport({scale:1.35});
+
+      // Resolución equilibrada para celular y computadora
+      const mobile = window.innerWidth <= 600;
+      const scale = mobile ? 1.15 : 1.45;
+
+      const viewport = pdfPage.getViewport({scale});
 
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
@@ -513,6 +799,7 @@ async function loadBook(source){
       wrapper.appendChild(page);
 
       pages.push(wrapper);
+
     }
 
     pages.push(makeSongsPage());
@@ -526,19 +813,19 @@ async function loadBook(source){
 
     });
 
-    const width = Math.min(460,window.innerWidth*.43);
-    const height = Math.min(650,window.innerHeight*.72);
+    const dimensions = getBookDimensions();
 
     const pageFlip = new St.PageFlip(bookEl,{
 
-      width:width,
-      height:height,
+      width:dimensions.width,
+      height:dimensions.height,
 
       size:'stretch',
-      minWidth:280,
-      maxWidth:520,
-      minHeight:390,
-      maxHeight:740,
+
+      minWidth:dimensions.minWidth,
+      maxWidth:dimensions.maxWidth,
+      minHeight:dimensions.minHeight,
+      maxHeight:dimensions.maxHeight,
 
       showCover:true,
       drawShadow:true,
@@ -572,24 +859,33 @@ async function loadBook(source){
     console.error('Error al cargar el libro:',err);
 
     statusEl.textContent =
-      'No se pudo abrir el PDF. Revisá que libro.pdf esté junto a index.html y abrí el proyecto con Live Server.';
+      'No se pudo abrir el PDF: ' +
+      (err.message || 'Revisá que el archivo esté junto a index.html.');
 
   }
 
 }
 
 // PANTALLA COMPLETA
-document.getElementById('fullscreen').addEventListener('click',()=>{
+document.getElementById('fullscreen').addEventListener('click',async()=>{
 
   const target = document.getElementById('book-shell');
 
-  if(!document.fullscreenElement){
+  try{
 
-    target.requestFullscreen?.();
+    if(!document.fullscreenElement){
 
-  }else{
+      await target.requestFullscreen?.();
 
-    document.exitFullscreen?.();
+    }else{
+
+      await document.exitFullscreen?.();
+
+    }
+
+  }catch(err){
+
+    console.error('No se pudo activar pantalla completa:',err);
 
   }
 
