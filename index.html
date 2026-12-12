@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>52 veces que volvería a elegirte</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#f7f0e4;
+  --ink:#49372d;
+  --wine:#754c4b;
+  --gold:#b49362;
+  --shadow:rgba(35,22,15,.28);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:"Cormorant Garamond",serif;
+  background:
+    linear-gradient(rgba(40,27,20,.30),rgba(40,27,20,.50)),
+    var(--background-image, radial-gradient(ellipse at center,#d9c5a7,#79624f));
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.14;
+  z-index:-1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+header{
+  text-align:center;
+  padding:34px 16px 12px;
+  color:#fff4e4;
+}
+
+.eyebrow{
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  font-size:.8rem;
+}
+
+h1{
+  font-family:"Great Vibes",cursive;
+  font-size:clamp(2.8rem,7vw,5.2rem);
+  font-weight:400;
+  margin:8px 0 0;
+  text-shadow:0 3px 15px #38251e;
+}
+
+.subtitle{
+  font-style:italic;
+  font-size:1.15rem;
+  margin:0 auto 18px;
+  max-width:650px;
+}
+
+.toolbar{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+  padding:10px 14px 20px;
+}
+
+.control{
+  border:1px solid rgba(255,242,220,.55);
+  background:rgba(49,31,24,.58);
+  color:#fff4e4;
+  padding:9px 14px;
+  border-radius:3px;
+  font:600 .95rem "Cormorant Garamond",serif;
+  cursor:pointer;
+  transition:.2s;
+  backdrop-filter:blur(5px);
+}
+
+.control:hover{
+  background:#754c4b;
+  transform:translateY(-1px);
+}
+
+#book-shell{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:4px 12px 22px;
+}
+
+#book{
+  filter:drop-shadow(0 18px 22px var(--shadow));
+}
+
+.page{
+  background:var(--paper);
+  color:var(--ink);
+  overflow:hidden;
+}
+
+.pdf-page{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+}
+
+.pdf-page canvas{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.cover-page,.songs-page{
+  width:100%;
+  height:100%;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:35px;
+  background:linear-gradient(135deg,#f5e8d5,#e5d2b8);
+}
+
+.cover-page:before,.songs-page:before{
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:1px solid #a9875e;
+  pointer-events:none;
+}
+
+.cover-inner{
+  position:relative;
+  z-index:1;
+  max-width:90%;
+}
+
+.cover-image{
+  width:min(70%,260px);
+  max-height:42%;
+  object-fit:cover;
+  border:8px solid #fff9ef;
+  box-shadow:0 8px 20px #5a403044;
+  margin:20px auto;
+}
+
+.cover-page h2{
+  font:400 clamp(2.2rem,5vw,3.7rem) "Great Vibes",cursive;
+  margin:12px 0;
+}
+
+.cover-page p{
+  font-size:1.2rem;
+  font-style:italic;
+}
+
+.ornament{
+  color:var(--gold);
+  letter-spacing:.5em;
+  font-size:1.1rem;
+}
+
+.songs-page{
+  display:block;
+  overflow:auto;
+  text-align:left;
+  padding:28px 26px;
+}
+
+.songs-page h2{
+  text-align:center;
+  font:400 2.5rem "Great Vibes",cursive;
+  margin:4px 0;
+}
+
+.song-list{
+  display:grid;
+  gap:10px;
+  margin-top:18px;
+}
+
+.song{
+  display:grid;
+  grid-template-columns:58px 1fr;
+  gap:12px;
+  align-items:center;
+  padding:8px;
+  background:#fff9efb8;
+  border:1px solid #d8c5a8;
+}
+
+.song img{
+  width:58px;
+  height:58px;
+  object-fit:cover;
+  background:#e6d8c3;
+}
+
+.song strong{
+  display:block;
+  font-size:1.05rem;
+}
+
+.song small{
+  display:block;
+  color:#80675a;
+}
+
+.song audio{
+  width:100%;
+  height:28px;
+  margin-top:4px;
+}
+
+.note{
+  text-align:center;
+  font-style:italic;
+  margin-top:16px;
+}
+
+#status{
+  color:#fff4e4;
+  text-align:center;
+  min-height:24px;
+  padding:0 12px;
+}
+
+#music-player{
+  max-width:680px;
+  margin:0 auto 28px;
+  padding:16px 18px;
+  background:rgba(247,240,228,.94);
+  border:1px solid #b99b75;
+  box-shadow:0 8px 25px #24160f33;
+}
+
+#music-player h3{
+  text-align:center;
+  font:400 2rem "Great Vibes",cursive;
+  margin:0 0 8px;
+}
+
+#music-player audio{
+  width:100%;
+}
+
+#music-player p{
+  text-align:center;
+  margin:5px 0 0;
+  font-style:italic;
+}
+
+footer{
+  text-align:center;
+  color:#fff1df;
+  padding:12px 15px 30px;
+  font-style:italic;
+}
+
+@media(max-width:600px){
+  header{padding-top:24px}
+  .toolbar{gap:6px}
+  .control{padding:8px 10px;font-size:.88rem}
+  #music-player{margin:0 12px 22px}
+  .songs-page{padding:24px 19px}
+  .song{grid-template-columns:50px 1fr;gap:9px}
+  .song img{width:50px;height:50px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Un libro hecho con amor</div>
+  <h1>52 veces que volvería a elegirte</h1>
+  <p class="subtitle">
+    Un pequeño libro sobre vos, sobre mí y sobre todo lo que siento cuando se trata de nosotras.
+  </p>
+</header>
+
+<nav class="toolbar" aria-label="Navegación del libro">
+  <button class="control" id="prev">← Anterior</button>
+  <button class="control" id="next">Siguiente →</button>
+  <button class="control" id="fullscreen">Pantalla completa</button>
+</nav>
+
+<div id="status">Preparando las páginas de tu libro…</div>
+
+<main id="book-shell">
+  <div id="book"></div>
+</main>
+
+<section id="music-player">
+  <h3>Nuestra pequeña melodía</h3>
+  <audio id="ambientAudio" controls loop>
+    <source src="assets/musica.mp3" type="audio/mpeg">
+    Tu navegador no puede reproducir este audio.
+  </audio>
+  <p>La música puede empezar cuando vos quieras.</p>
+</section>
+
+<footer>Hecho para guardar un pedacito de nosotras. ♡</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+<script>
+
+// CONFIGURACIÓN DEL PDF
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+// ARCHIVOS DE TU CARPETA ASSETS
+let currentPdfUrl = '52 razones para amarte.pdf';
+
+let coverUrl = 'assets/portada.jpeg';
+let backgroundUrl = 'assets/fondo.jpeg';
+
+// CANCIONES Y SUS ARCHIVOS
+// Por ahora se utiliza la portada principal como imagen de cada canción.
+const songFiles = [
+  {
+    title:'Beso',
+    artist:'Una dedicatoria para vos',
+    audio:'assets/cancion 1.mp3',
+    image:'assets/portada.jpeg'
+  },
+  {
+    title:'Solamente tu',
+    artist:'Una dedicatoria para vos',
+    audio:'assets/cancion 2.mp3',
+    image:'assets/portada.jpeg'
+  },
+  {
+    title:'Te amo',
+    artist:'Una dedicatoria para vos',
+    audio:'assets/cancion 3.mp3',
+    image:'assets/portada.jpeg'
+  },
+  {
+    title:'Amores como el nuestro',
+    artist:'Una dedicatoria para vos',
+    audio:'assets/cancion 4.mp3',
+    image:'assets/portada.jpeg'
+  },
+  {
+    title:'Baby I Love Your Way',
+    artist:'Una dedicatoria para vos',
+    audio:'assets/cancion 5.mp3',
+    image:'assets/portada.jpeg'
+  }
+];
+
+const statusEl = document.getElementById('status');
+const bookEl = document.getElementById('book');
+
+// COLOCAR EL FONDO
+document.body.style.setProperty(
+  '--background-image',
+  `url("${backgroundUrl}")`
+);
+
+// CREAR PORTADA
+function makeCover(){
+
+  const div = document.createElement('div');
+  div.className = 'page';
+
+  div.innerHTML = `
+    <section class="cover-page">
+      <div class="cover-inner">
+
+        <div class="ornament">✧ ❦ ✧</div>
+
+        <img
+          class="cover-image"
+          id="coverPreview"
+          src="${coverUrl}"
+          alt="Imagen de portada"
+        >
+
+        <h2>52 veces que volvería a elegirte</h2>
+
+        <p>
+          Un pequeño libro sobre vos, sobre mí<br>
+          y sobre todo lo que siento cuando se trata de nosotras.
+        </p>
+
+        <div class="ornament">♡　❦　♡</div>
+
+        <p>Para mi solecito.</p>
+
+      </div>
+    </section>
+  `;
+
+  return div;
+}
+
+// CREAR LA PÁGINA DE LAS CINCO CANCIONES
+function makeSongsPage(){
+
+  const div = document.createElement('div');
+  div.className = 'page';
+
+  const section = document.createElement('section');
+  section.className = 'songs-page';
+
+  section.innerHTML = `
+    <h2>Cinco canciones para vos</h2>
+    <p class="note">Una pequeña banda sonora de lo nuestro.</p>
+  `;
+
+  const list = document.createElement('div');
+  list.className = 'song-list';
+
+  songFiles.forEach((song,index)=>{
+
+    const card = document.createElement('div');
+    card.className = 'song';
+
+    card.innerHTML = `
+      <img
+        src="${song.image}"
+        alt="Portada de ${song.title}"
+      >
+
+      <div>
+        <strong>${song.title}</strong>
+        <small>${song.artist}</small>
+
+        <audio controls preload="none">
+          <source src="${song.audio}" type="audio/mpeg">
+          Tu navegador no puede reproducir este audio.
+        </audio>
+      </div>
+    `;
+
+    list.appendChild(card);
+
+  });
+
+  section.appendChild(list);
+
+  const end = document.createElement('p');
+  end.className = 'note';
+  end.textContent =
+    'Si pudiera elegir otra vez, volvería a encontrarte. ♡';
+
+  section.appendChild(end);
+  div.appendChild(section);
+
+  return div;
+}
+
+// CARGAR EL PDF Y CONSTRUIR EL LIBRO
+async function loadBook(source){
+
+  statusEl.textContent =
+    'Abriendo el PDF y preparando el efecto de pasar páginas…';
+
+  bookEl.innerHTML = '';
+
+  try{
+
+    const loading = pdfjsLib.getDocument(source);
+    const pdf = await loading.promise;
+
+    const pages = [makeCover()];
+
+    for(let n=1;n<=pdf.numPages;n++){
+
+      const pdfPage = await pdf.getPage(n);
+      const viewport = pdfPage.getViewport({scale:1.35});
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+
+      await pdfPage.render({
+        canvasContext:ctx,
+        viewport:viewport
+      }).promise;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'page';
+
+      const page = document.createElement('div');
+      page.className = 'pdf-page';
+
+      page.appendChild(canvas);
+      wrapper.appendChild(page);
+
+      pages.push(wrapper);
+    }
+
+    pages.push(makeSongsPage());
+
+    pages.forEach((p,i)=>{
+
+      p.dataset.density =
+        (i===0 || i===pages.length-1) ? 'hard' : 'soft';
+
+      bookEl.appendChild(p);
+
+    });
+
+    const width = Math.min(460,window.innerWidth*.43);
+    const height = Math.min(650,window.innerHeight*.72);
+
+    const pageFlip = new St.PageFlip(bookEl,{
+
+      width:width,
+      height:height,
+
+      size:'stretch',
+      minWidth:280,
+      maxWidth:520,
+      minHeight:390,
+      maxHeight:740,
+
+      showCover:true,
+      drawShadow:true,
+      flippingTime:950,
+      usePortrait:true,
+
+      startPage:0,
+      autoSize:true,
+      mobileScrollSupport:true,
+      maxShadowOpacity:.35
+
+    });
+
+    pageFlip.loadFromHTML(
+      bookEl.querySelectorAll('.page')
+    );
+
+    document.getElementById('prev').onclick = ()=>{
+      pageFlip.flipPrev();
+    };
+
+    document.getElementById('next').onclick = ()=>{
+      pageFlip.flipNext();
+    };
+
+    statusEl.textContent =
+      `${pdf.numPages} páginas listas · Incluye portada y una última página para tus cinco canciones.`;
+
+  }catch(err){
+
+    console.error('Error al cargar el libro:',err);
+
+    statusEl.textContent =
+      'No se pudo abrir el PDF. Revisá que libro.pdf esté junto a index.html y abrí el proyecto con Live Server.';
+
+  }
+
+}
+
+// PANTALLA COMPLETA
+document.getElementById('fullscreen').addEventListener('click',()=>{
+
+  const target = document.getElementById('book-shell');
+
+  if(!document.fullscreenElement){
+
+    target.requestFullscreen?.();
+
+  }else{
+
+    document.exitFullscreen?.();
+
+  }
+
+});
+
+// CARGAR EL LIBRO AL ABRIR LA PÁGINA
+loadBook(currentPdfUrl);
+
+</script>
+</body>
+</html>
